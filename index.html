@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
-<title>Bhavesh weds Prachi | 25 February 2027</title>
-<meta name="description" content="Together with the blessings of our families, Bhavesh and Prachi invite you to celebrate their wedding on 25 February 2027 in Nagpur.">
+<title>Prachi weds Bhavesh | 25 February 2027</title>
+<meta name="description" content="Together with the blessings of our families, Prachi and Bhavesh invite you to celebrate their wedding on 25 February 2027 in Nagpur.">
 <meta name="theme-color" content="#3a0a14">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Bhavesh weds Prachi | 25 February 2027">
-<meta property="og:description" content="You are warmly invited to the wedding of Bhavesh & Prachi. Haldi, Shadi and Reception, 24–26 February 2027, Nagpur.">
+<meta property="og:title" content="Prachi weds Bhavesh | 25 February 2027">
+<meta property="og:description" content="You are warmly invited to the wedding of Prachi & Bhavesh. Haldi, Shadi and Reception, 24–26 February 2027, Nagpur.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amita:wght@700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Dancing+Script:wght@600;700&family=Lato:wght@300;400;700&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;600&family=Quicksand:wght@400;500;600&family=Rozha+One&display=swap" rel="stylesheet">
@@ -191,9 +191,9 @@ h2{font-size:1.75rem;text-align:center;letter-spacing:.07em;line-height:1.25}
 <!-- Hero -->
 <section id="hero">
   <div style="z-index:1">
-    <div class="couple-name names" id="gN"></div>
-    <div style="color:var(--g2);margin:4px 0;font-size:.95rem" aria-hidden="true">♥</div>
     <div class="couple-name names" id="bN"></div>
+    <div style="color:var(--g2);margin:4px 0;font-size:.95rem" aria-hidden="true">♥</div>
+    <div class="couple-name names" id="gN"></div>
     <p class="sp" style="margin-top:14px">Are getting married</p>
   </div>
 
@@ -435,7 +435,7 @@ const CONFIG = {
   rsvpWebhook:"https://script.google.com/macros/s/AKfycbwfjV06F5Okhu3vRup443zAWpXuaccwUTUhwJHFV4sr5uYEHI03Mj5NL4km1-Sqd1wg6Q/exec",
   showMarathi:false, marathiLine:"",
   events:[
-    {key:"matapooja", title:"Mandap & Mata Poojan", tag:"Sacred blessings", date:"2027-02-22", time:"", hours:0, dateText:"22 February 2027", timeText:"", venue:"", mapsUrl:"", desc:"A sacred prayer seeking the divine blessings of Mata Rani for the couple.", theme:"rec"},
+    {key:"matapooja", title:"Mandap & Mata Poojan", tag:"Sacred blessings", date:"2027-02-22", time:"", hours:0, dateText:"22 February 2027", timeText:"", venue:"", mapsUrl:"", desc:"A sacred prayer seeking the divine blessings of Mata Rani for the couple.", theme:"rec", rsvp:false},
     {key:"haldi", title:"Haldi, Mehendi & Preetibhoj", tag:"Turmeric & sunshine", date:"2027-02-23", time:"12:00", hours:8, dateText:"23 February 2027", timeText:"12:00 PM – 8:00 PM", venue:"Satyam Lawn, Lakhnadon", mapsUrl:"https://maps.app.goo.gl/DBFPwiRiMpFNAozt5?g_st=ic", desc:"Smear, splash and celebrate with wedding feast (lunch).", theme:"haldi"},
     {key:"shadi", title:"The Wedding", tag:"Pheras by firelight", date:"2027-02-25", time:"10:30", hours:3, dateText:"25 February 2027", timeText:"10:30 AM", venue:"Siddheshwar Hall, Nagpur", mapsUrl:"", desc:"The sacred ceremony where two families become one.", theme:"shadi"}
   ]
@@ -691,7 +691,7 @@ function draw(err=''){const d=R.data,labels=['1 Response','2 Details','3 Blessin
   let b='';
   if(R.step===0)b=[['yes','Yes – Joyfully','We will be there'],['no','No – Regretfully','Sending love']].map(o=>`<button class="opt ${d.resp===o[0]?'sel':''}" data-r="${o[0]}" aria-pressed="${d.resp===o[0]}"><b>${o[1]}</b>${o[2]}</button>`).join('');
   if(R.step===1)b=`<label for="rn">Your name</label><input type="text" id="rn" value="${esc(d.name)}" autocomplete="name"><label for="rp">Phone number</label><input type="tel" id="rp" value="${esc(d.phone)}" autocomplete="tel">
-${d.resp==='no'?'':`<label for="rg">Number of guests</label><select id="rg">${[1,2,3,4].map(n=>`<option ${d.guests==n?'selected':''}>${n}</option>`).join('')}</select><label>Events you will attend</label>${C.events.map(e=>`<label class="chk"><input type="checkbox" value="${e.key}" ${d.events.includes(e.key)?'checked':''}> ${esc(e.title)}</label>`).join('')}`}`;
+${d.resp==='no'?'':`<label for="rg">Number of guests</label><select id="rg">${[1,2,3,4].map(n=>`<option ${d.guests==n?'selected':''}>${n}</option>`).join('')}</select><label>Events you will attend</label>${C.events.filter(e=>e.rsvp!==false).map(e=>`<label class="chk"><input type="checkbox" value="${e.key}" ${d.events.includes(e.key)?'checked':''}> ${esc(e.title)}</label>`).join('')}`}`;
   if(R.step===2)b=`<label for="rm">A message for the couple (optional)</label><textarea id="rm" rows="4" maxlength="240">${esc(d.msg)}</textarea>`;
   rs.innerHTML=`<div class="steps">${labels.map((l,i)=>`<span class="${i===R.step?'on':''}">${l}</span>`).join('')}</div>${b}<div class="err" role="alert">${err}</div><div class="nav">${R.step?'<button class="btn" id="bk">Back</button>':'<span></span>'}<button class="btn solid" id="nx">${R.step===2?'Submit':'Next'}</button></div>`;}
 function grab(){const d=R.data,g=s=>rs.querySelector(s);if(R.step===1){d.name=g('#rn').value.trim();d.phone=g('#rp').value.trim();if(g('#rg')){d.guests=g('#rg').value;d.events=[...rs.querySelectorAll('input[type=checkbox]:checked')].map(c=>c.value)}}if(R.step===2)d.msg=g('#rm').value.trim()}
